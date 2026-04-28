@@ -145,26 +145,26 @@ body{display:flex;flex-direction:column}
 <div id="header">
   <div class="header-row">
     <div>
-      <div style="font-size:9px;font-family:monospace;letter-spacing:.16em;color:var(--orange);text-transform:uppercase;margin-bottom:4px">Amsterdam · 18. okt 2026</div>
+      <div style="font-size:9px;font-family:monospace;letter-spacing:.16em;color:var(--orange);text-transform:uppercase;margin-bottom:4px">Amsterdam &middot; 18. okt 2026</div>
       <div class="app-title">SUB <span>3:00</span></div>
     </div>
     <div class="xp-box">
       <div class="xp-level" id="xp-level-lbl" style="color:#5a7a96">NYBEGYNNER</div>
-      <div class="xp-val">⚡ <span id="xp-num">0</span> XP</div>
+      <div class="xp-val">&#x26A1; <span id="xp-num">0</span> XP</div>
       <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
     </div>
   </div>
   <div class="stats-row">
-    <div class="stat"><div class="stat-lbl">🔥 Streak</div><div class="stat-val" id="s-streak" style="color:var(--orange)">0</div></div>
+    <div class="stat"><div class="stat-lbl">&#x1F525; Streak</div><div class="stat-val" id="s-streak" style="color:var(--orange)">0</div></div>
     <div class="stat"><div class="stat-lbl">📍 Km</div><div class="stat-val" id="s-km" style="color:var(--blue)">0</div></div>
-    <div class="stat"><div class="stat-lbl">✅ Økter</div><div class="stat-val" id="s-sess" style="color:var(--green)">0</div></div>
-    <div class="stat"><div class="stat-lbl">🏋️ Styrke</div><div class="stat-val" id="s-str" style="color:var(--purple)">0</div></div>
+    <div class="stat"><div class="stat-lbl">&#x2705; Økter</div><div class="stat-val" id="s-sess" style="color:var(--green)">0</div></div>
+    <div class="stat"><div class="stat-lbl">&#x1F3CB;&#xFE0F; Styrke</div><div class="stat-val" id="s-str" style="color:var(--purple)">0</div></div>
     <div class="stat"><div class="stat-lbl">🗓 Uker</div><div class="stat-val" id="s-wks" style="color:var(--yellow)">0</div></div>
   </div>
   <div class="prog-wrap">
     <div class="prog-labels"><span>FREMGANG MOT AMSTERDAM</span><span id="prog-pct">0%</span></div>
     <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="prog-miles"><span>BASE</span><span>BYGG</span><span>TOPP</span><span>TAPER</span><span>🏁</span></div>
+    <div class="prog-miles"><span>BASE</span><span>BYGG</span><span>TOPP</span><span>TAPER</span><span>&#x1F3C1;</span></div>
   </div>
 </div>
 
@@ -172,7 +172,7 @@ body{display:flex;flex-direction:column}
 <div id="content"></div>
 
 <div id="toast"></div>
-<div id="ach"><div class="ach-icon" id="ach-icon">🏆</div><div class="ach-title" id="ach-title"></div><div class="ach-desc" id="ach-desc"></div></div>
+<div id="ach"><div class="ach-icon" id="ach-icon">&#x1F3C6;</div><div class="ach-title" id="ach-title"></div><div class="ach-desc" id="ach-desc"></div></div>
 
 <script>
 // ─── DATA ───────────────────────────────────────────────────────────────────
@@ -180,56 +180,56 @@ const WEEK_DATES = ["27.04–03.05","04.05–10.05","11.05–17.05","18.05–24.
 
 const PHASES=[
   {id:"base",title:"Base",color:"#00e676",desc:"Aerob grunnmur. 80% rolig. Annenhver uke er restitusjonsuke.",weeks:[
-    {num:1,km:52,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"easy",desc:"Rolig løp + 6×100m strides",km:11},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
-    {num:2,km:55,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"4×1000m @ 3:50 (90 sek pause)",km:12},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"easy",desc:"Rolig løp",km:10},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:15}]},
-    {num:3,km:60,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1000m @ 3:50 (90 sek pause)",km:13},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 2×15 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:17}]},
-    {num:4,km:48,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:9},{d:"Tor",t:"tempo",desc:"Tempoløp 20 min @ 4:02",km:11},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:10}]},
-    {num:5,km:63,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:50 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 25 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
-    {num:6,km:65,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"6×1000m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 2×20 min @ 3:58",km:13},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
-    {num:7,km:67,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Tempoløp 30 min @ 3:58",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
-    {num:8,km:50,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 20 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:10}]},
+    {num:1,km:52,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"easy",desc:"Rolig løp + 6×100m strides",km:11},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
+    {num:2,km:55,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"4×1000m @ 3:50 (90 sek pause)",km:12},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"easy",desc:"Rolig løp",km:10},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:15}]},
+    {num:3,km:60,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1000m @ 3:50 (90 sek pause)",km:13},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 2×15 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:17}]},
+    {num:4,km:48,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:9},{d:"Tor",t:"tempo",desc:"Tempoløp 20 min @ 4:02",km:11},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:10}]},
+    {num:5,km:63,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:50 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 25 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
+    {num:6,km:65,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"6×1000m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 2×20 min @ 3:58",km:13},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
+    {num:7,km:67,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Tempoløp 30 min @ 3:58",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
+    {num:8,km:50,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Tempoløp 20 min @ 4:00",km:12},{d:"Fre",t:"easy",desc:"Rolig løp",km:8},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:10}]},
   ]},
   {id:"build",title:"Bygg",color:"#ffd740",desc:"Maratonspesifikk trening. Langturene vokser mot 32 km.",weeks:[
-    {num:9,km:68,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 8 km @ 4:15 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
-    {num:10,km:72,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"6×1200m @ 3:48 (90 sek pause)",km:15},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur 22 km — tren på geler",km:22}]},
-    {num:11,km:75,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"4×2000m @ 3:50 (2 min pause)",km:15},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 12 km @ 4:15 (i 16 km)",km:16},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:22}]},
-    {num:12,km:55,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 8 km @ 4:15",km:13},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
-    {num:13,km:76,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1600m @ 3:50 (90 sek pause)",km:16},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 14 km @ 4:15 (i 18 km)",km:18},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur 21 km — tren på geler",km:21}]},
-    {num:14,km:79,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"6×1600m @ 3:50 (90 sek pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 16 km @ 4:15 (i 20 km)",km:20},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:20}]},
-    {num:15,km:80,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"3×3000m @ 3:50 (2 min pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 18 km @ 4:15 (i 22 km)",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur 19 km — geler",km:19}]},
-    {num:16,km:58,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:11},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
+    {num:9,km:68,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:14},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 8 km @ 4:15 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:19}]},
+    {num:10,km:72,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"6×1200m @ 3:48 (90 sek pause)",km:15},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur 22 km — tren på geler",km:22}]},
+    {num:11,km:75,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"4×2000m @ 3:50 (2 min pause)",km:15},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 12 km @ 4:15 (i 16 km)",km:16},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:22}]},
+    {num:12,km:55,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:10},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 8 km @ 4:15",km:13},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
+    {num:13,km:76,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1600m @ 3:50 (90 sek pause)",km:16},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 14 km @ 4:15 (i 18 km)",km:18},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur 21 km — tren på geler",km:21}]},
+    {num:14,km:79,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"6×1600m @ 3:50 (90 sek pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 16 km @ 4:15 (i 20 km)",km:20},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:20}]},
+    {num:15,km:80,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"3×3000m @ 3:50 (2 min pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 18 km @ 4:15 (i 22 km)",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur 19 km — geler",km:19}]},
+    {num:16,km:58,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:11},{d:"Ons",t:"easy",desc:"Rolig løp",km:11},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:12}]},
   ]},
   {id:"peak",title:"Topp",color:"#ff6b2b",desc:"Hardeste fase. 80–90 km/uke. Langturene 32–35 km med siste km i maratontempo.",weeks:[
-    {num:17,km:83,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1600m @ 3:48 (90 sek pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 20 km @ 4:13 (i 24 km)",km:24},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur — siste 6 km @ 4:15",km:19}]},
-    {num:18,km:86,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"6×1600m @ 3:48 (90 sek pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 22 km @ 4:13 (i 26 km)",km:26},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur — siste 8 km @ 4:15",km:19}]},
-    {num:19,km:88,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"4×2000m @ 3:48 (2 min pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 14 km + 2×5 min @ 3:58",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur 32 km — siste 10 km @ 4:15",km:32}]},
-    {num:20,km:62,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:12},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:14}]},
-    {num:21,km:90,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"3×3000m @ 3:48 (2 min pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:14},{d:"Tor",t:"tempo",desc:"Maratontempo 22 km @ 4:13 (i 26 km)",km:26},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Langtur 33 km — siste 10 km @ 4:15",km:33}]},
-    {num:22,km:85,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:16},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 18 km @ 4:13 (i 22 km)",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Søn",t:"long",desc:"Siste lange tur — siste 10 km @ 4:15",km:23}]},
+    {num:17,km:83,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1600m @ 3:48 (90 sek pause)",km:17},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 20 km @ 4:13 (i 24 km)",km:24},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur — siste 6 km @ 4:15",km:19}]},
+    {num:18,km:86,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"6×1600m @ 3:48 (90 sek pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 22 km @ 4:13 (i 26 km)",km:26},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur — siste 8 km @ 4:15",km:19}]},
+    {num:19,km:88,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"4×2000m @ 3:48 (2 min pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 14 km + 2×5 min @ 3:58",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur 32 km — siste 10 km @ 4:15",km:32}]},
+    {num:20,km:62,rest:true,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"easy",desc:"Rolig løp",km:12},{d:"Ons",t:"easy",desc:"Rolig løp",km:12},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:15",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:10},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Langtur rolig",km:14}]},
+    {num:21,km:90,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"3×3000m @ 3:48 (2 min pause)",km:18},{d:"Ons",t:"easy",desc:"Rolig løp",km:14},{d:"Tor",t:"tempo",desc:"Maratontempo 22 km @ 4:13 (i 26 km)",km:26},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Langtur 33 km — siste 10 km @ 4:15",km:33}]},
+    {num:22,km:85,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"5×1200m @ 3:48 (90 sek pause)",km:16},{d:"Ons",t:"easy",desc:"Rolig løp",km:13},{d:"Tor",t:"tempo",desc:"Maratontempo 18 km @ 4:13 (i 22 km)",km:22},{d:"Fre",t:"easy",desc:"Rolig løp",km:11},{d:"Lør",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Søn",t:"long",desc:"Siste lange tur — siste 10 km @ 4:15",km:23}]},
   ]},
   {id:"taper",title:"Taper",color:"#29b6f6",desc:"Reduser volum, behold intensitet. Stol på treningen. Beina lader opp.",weeks:[
-    {num:23,km:55,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening 💪",km:0},{d:"Tir",t:"interval",desc:"4×1200m @ 3:48 — kortere men hardt",km:13},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:13 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Rolig langtur — ingen tempo",km:9}]},
-    {num:24,km:35,rest:false,days:[{d:"Man",t:"rest",desc:"Hvile",km:0},{d:"Tir",t:"interval",desc:"3×1000m @ 4:13 — aktivere beina",km:9},{d:"Ons",t:"easy",desc:"Rolig lett løp",km:8},{d:"Tor",t:"tempo",desc:"5 km @ 4:15 i midten av 10 km",km:10},{d:"Fre",t:"easy",desc:"Rolig lett løp",km:8},{d:"Lør",t:"rest",desc:"Hvile — pakk sekken",km:0},{d:"Søn",t:"rest",desc:"✈️ Reise til Amsterdam!",km:0}]},
-    {num:25,km:8,rest:false,days:[{d:"Man",t:"easy",desc:"Lett jogg + 4×100m strides",km:4},{d:"Tir",t:"easy",desc:"Rolig 20 min jogg",km:4},{d:"Ons",t:"rest",desc:"Hvile — expo & startnummer",km:0},{d:"Tor",t:"rest",desc:"Hvile — spis godt, drikk vann",km:0},{d:"Fre",t:"rest",desc:"Hvile — legg deg tidlig",km:0},{d:"Lør",t:"rest",desc:"Pasta, ro og 21:00 i seng",km:0},{d:"Søn",t:"long",desc:"🏁 AMSTERDAM MARATON — SUB 3:00!",km:42}]},
+    {num:23,km:55,rest:false,days:[{d:"Man",t:"strength",desc:"Styrketrening &#x1F4AA;",km:0},{d:"Tir",t:"interval",desc:"4×1200m @ 3:48 — kortere men hardt",km:13},{d:"Ons",t:"easy",desc:"Rolig løp",km:10},{d:"Tor",t:"tempo",desc:"Maratontempo 10 km @ 4:13 (i 14 km)",km:14},{d:"Fre",t:"easy",desc:"Rolig løp",km:9},{d:"Lør",t:"rest",desc:"Hvile",km:0},{d:"Søn",t:"long",desc:"Rolig langtur — ingen tempo",km:9}]},
+    {num:24,km:35,rest:false,days:[{d:"Man",t:"rest",desc:"Hvile",km:0},{d:"Tir",t:"interval",desc:"3×1000m @ 4:13 — aktivere beina",km:9},{d:"Ons",t:"easy",desc:"Rolig lett løp",km:8},{d:"Tor",t:"tempo",desc:"5 km @ 4:15 i midten av 10 km",km:10},{d:"Fre",t:"easy",desc:"Rolig lett løp",km:8},{d:"Lør",t:"rest",desc:"Hvile — pakk sekken",km:0},{d:"Søn",t:"rest",desc:"&#x2708;&#xFE0F; Reise til Amsterdam!",km:0}]},
+    {num:25,km:8,rest:false,days:[{d:"Man",t:"easy",desc:"Lett jogg + 4×100m strides",km:4},{d:"Tir",t:"easy",desc:"Rolig 20 min jogg",km:4},{d:"Ons",t:"rest",desc:"Hvile — expo & startnummer",km:0},{d:"Tor",t:"rest",desc:"Hvile — spis godt, drikk vann",km:0},{d:"Fre",t:"rest",desc:"Hvile — legg deg tidlig",km:0},{d:"Lør",t:"rest",desc:"Pasta, ro og 21:00 i seng",km:0},{d:"Søn",t:"long",desc:"&#x1F3C1; AMSTERDAM MARATON — SUB 3:00!",km:42}]},
   ]}
 ];
 
 const XP={rest:0,strength:25,easy:15,tempo:30,interval:35,long:40};
 const COL={easy:"#00e676",tempo:"#ffd740",interval:"#ff6b2b",long:"#29b6f6",strength:"#c084fc",rest:"#2a3d52"};
-const LEVELS=[{min:0,lbl:"NYBEGYNNER",col:"#5a7a96"},{min:500,lbl:"MOSJONIST",col:"#00e676"},{min:1500,lbl:"LØPER",col:"#29b6f6"},{min:3000,lbl:"MARATON-KLAR",col:"#ffd740"},{min:5000,lbl:"ELITE",col:"#ff6b2b"},{min:8000,lbl:"SUB 3:00 👑",col:"#ff6b2b"}];
-const TOASTS={easy:["✅ Rolig tur i boks!","💚 Aerob base bygges!","👣 Beina takker deg!"],tempo:["🔥 Tempoøkt fullført!","⏱ Laktat-terskelen heves!","💪 Nå brenner det!"],interval:["⚡ Intervaller done!","🏃 VO₂max på vei opp!","🔴 Smerteterskelen senkes!"],long:["🔵 Langtur fullført!","🗺 En tur nærmere Amsterdam!","💙 Her vinnes maraton!"],strength:["🏋️ Styrke i boks!","💪 Sterkere løper!","🔩 Skadeforebygging på stell!"]};
+const LEVELS=[{min:0,lbl:"NYBEGYNNER",col:"#5a7a96"},{min:500,lbl:"MOSJONIST",col:"#00e676"},{min:1500,lbl:"LØPER",col:"#29b6f6"},{min:3000,lbl:"MARATON-KLAR",col:"#ffd740"},{min:5000,lbl:"ELITE",col:"#ff6b2b"},{min:8000,lbl:"SUB 3:00 &#x1F451;",col:"#ff6b2b"}];
+const TOASTS={easy:["&#x2705; Rolig tur i boks!","&#x1F49A; Aerob base bygges!","&#x1F463; Beina takker deg!"],tempo:["&#x1F525; Tempoøkt fullført!","&#x23F1; Laktat-terskelen heves!","&#x1F4AA; Nå brenner det!"],interval:["&#x26A1; Intervaller done!","&#x1F3C3; VO₂max på vei opp!","&#x1F534; Smerteterskelen senkes!"],long:["&#x1F535; Langtur fullført!","&#x1F5FA; En tur nærmere Amsterdam!","&#x1F499; Her vinnes maraton!"],strength:["&#x1F3CB;&#xFE0F; Styrke i boks!","&#x1F4AA; Sterkere løper!","&#x1F529; Skadeforebygging på stell!"]};
 const ACHS=[
-  {id:"first",icon:"🎯",title:"Første økt!",desc:"Du er i gang. Amsterdam venter.",f:s=>s.sess===1},
-  {id:"str3",icon:"🏋️",title:"3 styrkeøkter!",desc:"Skadeforebygging på stell.",f:s=>s.str>=3},
-  {id:"streak3",icon:"🔥",title:"3-streak!",desc:"3 økter på rad.",f:s=>s.streak===3},
+  {id:"first",icon:"&#x1F3AF;",title:"Første økt!",desc:"Du er i gang. Amsterdam venter.",f:s=>s.sess===1},
+  {id:"str3",icon:"&#x1F3CB;&#xFE0F;",title:"3 styrkeøkter!",desc:"Skadeforebygging på stell.",f:s=>s.str>=3},
+  {id:"streak3",icon:"&#x1F525;",title:"3-streak!",desc:"3 økter på rad.",f:s=>s.streak===3},
   {id:"streak7",icon:"💥",title:"7-streak!",desc:"7 uten pause. Imponerende.",f:s=>s.streak===7},
-  {id:"km100",icon:"💯",title:"100 km logget!",desc:"Hundre kilometer nærmere Amsterdam.",f:s=>s.km>=100},
-  {id:"km250",icon:"🏃",title:"250 km logget!",desc:"Du er virkelig i gang nå.",f:s=>s.km>=250},
-  {id:"km500",icon:"⚡",title:"500 km logget!",desc:"Halvveis i treningskilometerne.",f:s=>s.km>=500},
-  {id:"wk1",icon:"📅",title:"Uke 1 fullført!",desc:"Første uke i boks. 24 igjen.",f:s=>s.wks>=1},
-  {id:"wk8",icon:"🧱",title:"Base-fase ferdig!",desc:"Grunnmuren er lagt.",f:s=>s.wks>=8},
-  {id:"wk16",icon:"🔨",title:"Bygge-fase ferdig!",desc:"Du er en maratonmaskin.",f:s=>s.wks>=16},
-  {id:"wk22",icon:"🏔️",title:"Toppfase ferdig!",desc:"Den hardeste jobben er gjort.",f:s=>s.wks>=22},
+  {id:"km100",icon:"&#x1F4AF;",title:"100 km logget!",desc:"Hundre kilometer nærmere Amsterdam.",f:s=>s.km>=100},
+  {id:"km250",icon:"&#x1F3C3;",title:"250 km logget!",desc:"Du er virkelig i gang nå.",f:s=>s.km>=250},
+  {id:"km500",icon:"&#x26A1;",title:"500 km logget!",desc:"Halvveis i treningskilometerne.",f:s=>s.km>=500},
+  {id:"wk1",icon:"&#x1F4C5;",title:"Uke 1 fullført!",desc:"Første uke i boks. 24 igjen.",f:s=>s.wks>=1},
+  {id:"wk8",icon:"&#x1F9F1;",title:"Base-fase ferdig!",desc:"Grunnmuren er lagt.",f:s=>s.wks>=8},
+  {id:"wk16",icon:"&#x1F528;",title:"Bygge-fase ferdig!",desc:"Du er en maratonmaskin.",f:s=>s.wks>=16},
+  {id:"wk22",icon:"&#x1F3D4;&#xFE0F;",title:"Toppfase ferdig!",desc:"Den hardeste jobben er gjort.",f:s=>s.wks>=22},
 ];
 
 // ─── STATE ────────────────────────────────────────────────────────────────────
@@ -315,11 +315,11 @@ function toggleDay(phaseId,weekNum,di,type){
   const row=document.getElementById(`day-${key}`);
   if(row){
     row.classList.toggle("checked",!was);
-    const cb=row.querySelector(".day-cb");if(cb)cb.textContent=!was?"✓":"";
+    const cb=row.querySelector(".day-cb");if(cb)cb.textContent=!was?"&#x2713;":"";
   }
   // update week progress bar
   updateWeekBar(phaseId,weekNum);
-  if(!was){const arr=TOASTS[type]||["✅ Økt i boks!"];showToast(arr[Math.floor(Math.random()*arr.length)]);}
+  if(!was){const arr=TOASTS[type]||["&#x2705; Økt i boks!"];showToast(arr[Math.floor(Math.random()*arr.length)]);}
   updateHeader();
 }
 
@@ -378,11 +378,11 @@ function renderPhase(pi){
     html+=`<div class="week${wComplete?" done":""}${isCurrent?" current":""}" id="wcard-${p.id}-${w.num}">
       <div class="week-hdr" onclick="toggleWeek(this)">
         <span class="week-num">UKE ${w.num}</span>
-        <span class="week-date">${dateStr}${w.rest?" · ⬇️":""}</span>
+        <span class="week-date">${dateStr}${w.rest?" &middot; &#x2B07;&#xFE0F;":""}</span>
         <span class="week-km" style="color:${kmCol}">${w.km>0?w.km+" km":"LØPSUKE"}</span>
         <span class="week-cnt" id="wcnt-${p.id}-${w.num}">${wDone}/${wTot}</span>
-        ${wComplete?`<span class="week-done-badge" id="wbadge-${p.id}-${w.num}">✓</span>`:`<span class="week-done-badge" id="wbadge-${p.id}-${w.num}" style="display:none">✓</span>`}
-        <span class="week-chevron">▼</span>
+        ${wComplete?`<span class="week-done-badge" id="wbadge-${p.id}-${w.num}">&#x2713;</span>`:`<span class="week-done-badge" id="wbadge-${p.id}-${w.num}" style="display:none">&#x2713;</span>`}
+        <span class="week-chevron">&#x25BC;</span>
       </div>
       <div class="week-prog"><div class="week-prog-fill" id="wpb-${p.id}-${w.num}" style="width:${wTot?wDone/wTot*100:0}%"></div></div>
       <div class="week-days">`;
@@ -393,7 +393,7 @@ function renderPhase(pi){
       const chk=!!S.checked[key];
       const xpv=XP[d.t]||0;
       html+=`<div class="day${chk?" checked":""}${isRest?" is-rest":""}" id="day-${key}" ${isRest?"":`onclick="toggleDay('${p.id}',${w.num},${i},'${d.t}')"`}>
-        ${isRest?`<div style="width:22px;height:22px;flex-shrink:0"></div>`:`<div class="day-cb">${chk?"✓":""}</div>`}
+        ${isRest?`<div style="width:22px;height:22px;flex-shrink:0"></div>`:`<div class="day-cb">${chk?"&#x2713;":""}</div>`}
         <div class="day-bar" style="background:${COL[d.t]||"#2a3d52"}"></div>
         <span class="day-lbl">${d.d}</span>
         <span class="day-txt">${d.desc}${d.km>0?` <span class="day-km">${d.km}km</span>`:""}</span>
@@ -422,7 +422,7 @@ function renderPace(){
   </div>
   <div class="race-tip">
     <h3>Race-dag strategi</h3>
-    <p>Amsterdam er flatt som en pannekake. Løp første 5 km 5–10 sek/km <em>saktere</em> enn 4:15. Hold even pace 5–35 km. Ta gel hvert 35. min. Du har allerede løpt sub 3 — stol på planen. 🏁</p>
+    <p>Amsterdam er flatt som en pannekake. Løp første 5 km 5–10 sek/km <em>saktere</em> enn 4:15. Hold even pace 5–35 km. Ta gel hvert 35. min. Du har allerede løpt sub 3 — stol på planen. &#x1F3C1;</p>
   </div>`;
 }
 
